@@ -65,4 +65,4 @@ jobs:
 
       - name: Verify version
         run: gdscript-formatter --version
-```        
+```
