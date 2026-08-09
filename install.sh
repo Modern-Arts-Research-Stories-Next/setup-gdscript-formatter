@@ -22,7 +22,7 @@ if [[ "$CACHE_HIT" != "true" ]]; then
             OS="windows"
             ;;
         *)
-            echo "Unsupported operating system: $RUNNER_OS"
+            echo "::error title=Unsupported Runner::$RUNNER_OS is not supported."
             exit 1
             ;;
     esac
@@ -35,7 +35,7 @@ if [[ "$CACHE_HIT" != "true" ]]; then
             ARCH="aarch64"
             ;;
         *)
-            echo "Unsupported architecture: $RUNNER_ARCH"
+            echo "::error title=Unsupported Architecture::$RUNNER_ARCH is not supported."
             exit 1
             ;;
     esac
