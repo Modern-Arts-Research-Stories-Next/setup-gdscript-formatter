@@ -58,7 +58,10 @@ if [[ "$CACHE_HIT" != "true" ]]; then
     trap 'rm -rf "${TMP_DIR:-}"' EXIT
 
     echo "Downloading GDScript Formatter $VERSION for $OS-$ARCH..."
-    curl -fsSL "$URL" -o "$TMP_ARCHIVE"
+    if ! curl -fsSL "$URL" -o "$TMP_ARCHIVE"; then
+        echo "::error title=Download Failed::GDScript Formatter $VERSION is not available for $OS-$ARCH."
+        exit 1
+    fi
 
     echo "Extracting Archive..."
     if [[ "$RUNNER_OS" == "Windows" ]]; then
