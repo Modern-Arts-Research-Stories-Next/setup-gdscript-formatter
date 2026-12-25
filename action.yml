@@ -1,10 +1,12 @@
 name: Setup GDScript Formatter
-description: Setup a specific version of GDScript Formatter.
+description: Setup a specific or latest version of GDScript Formatter.
+author: Modern Arts Research Stories Next
 
 inputs:
   version:
     description: Version of GDScript Formatter to install.
-    required: true
+    required: false
+    default: latest
 
   cache:
     description: Whether to cache the installation.
@@ -14,19 +16,29 @@ inputs:
 runs:
   using: composite
   steps:
+    - name: Resolve GDScript Formatter version
+      id: resolve
+      if: inputs.version == 'latest'
+      shell: bash
+      run: bash "$GITHUB_ACTION_PATH/resolve.sh"
+
     - name: Cache GDScript Formatter
       id: cache
       if: inputs.cache == 'true'
-      uses: actions/cache@v6
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
-        path: ${{ runner.tool_cache }}/gdscript-formatter/${{ inputs.version }}
-        key: gdscript-formatter-${{ runner.os }}-${{ runner.arch }}-${{ inputs.version }}
+        path: ${{ runner.tool_cache }}/gdscript-formatter/${{ steps.resolve.outputs.version || inputs.version }}
+        key: gdscript-formatter-${{ runner.os }}-${{ runner.arch }}-${{ steps.resolve.outputs.version || inputs.version }}
 
     - name: Setup GDScript Formatter
       shell: bash
       env:
-        VERSION: ${{ inputs.version }}
-        INSTALL_DIR: ${{ runner.tool_cache }}/gdscript-formatter/${{ inputs.version }}
+        VERSION: ${{ steps.resolve.outputs.version || inputs.version }}
+        INSTALL_DIR: ${{ runner.tool_cache }}/gdscript-formatter/${{ steps.resolve.outputs.version || inputs.version }}
         CACHE_HIT: ${{ steps.cache.outputs.cache-hit }}
         CACHE_ENABLED: ${{ inputs.cache }}
       run: bash "$GITHUB_ACTION_PATH/install.sh"
+
+branding:
+  icon: code
+  color: red

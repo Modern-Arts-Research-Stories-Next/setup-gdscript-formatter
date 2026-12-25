@@ -11,8 +11,19 @@ A GitHub Action to install a specific version of **[GDScript Formatter](https://
 
 | Name | Description | Default |
 | --- | --- | --- |
-| `version` | Version of GDScript Formatter to install. | - |
+| `version` | Version of GDScript Formatter to install. | `latest` |
 | `cache` | Whether to cache the GDScript Formatter installation. | `false` |
+
+## Version
+
+The `version` input is optional. When omitted, the action automatically resolves and installs the latest available version of GDScript Formatter.
+
+You can still specify a specific version when needed:
+
+```yaml
+with:
+  version: 0.28.0
+```
 
 ## Cache
 
@@ -51,18 +62,18 @@ on:
 
 jobs:
   format:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
       - name: Setup GDScript Formatter
-        uses: Modern-Arts-Research-Stories-Next/setup-gdscript-formatter@v1.0.0
+        uses: Modern-Arts-Research-Stories-Next/setup-gdscript-formatter@v1.1.0
         with:
-          version: 0.21.0
+          version: 0.28.0
           cache: true
 
       - name: Verify version
         run: gdscript-formatter --version
-```        
+```
