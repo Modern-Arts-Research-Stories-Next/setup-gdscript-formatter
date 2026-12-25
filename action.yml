@@ -1,5 +1,6 @@
 name: Setup GDScript Formatter
 description: Setup a specific or latest version of GDScript Formatter.
+author: Modern Arts Research Stories Next
 
 inputs:
   version:
@@ -37,3 +38,7 @@ runs:
         CACHE_HIT: ${{ steps.cache.outputs.cache-hit }}
         CACHE_ENABLED: ${{ inputs.cache }}
       run: bash "$GITHUB_ACTION_PATH/install.sh"
+
+branding:
+  icon: code
+  color: red
