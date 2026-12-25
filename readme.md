@@ -69,7 +69,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup GDScript Formatter
-        uses: Modern-Arts-Research-Stories-Next/setup-gdscript-formatter@v1.0.0
+        uses: Modern-Arts-Research-Stories-Next/setup-gdscript-formatter@v1.1.0
         with:
           version: 0.28.0
           cache: true
