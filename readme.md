@@ -22,7 +22,7 @@ You can still specify a specific version when needed:
 
 ```yaml
 with:
-  version: 0.26.2
+  version: 0.28.0
 ```
 
 ## Cache
@@ -71,7 +71,7 @@ jobs:
       - name: Setup GDScript Formatter
         uses: Modern-Arts-Research-Stories-Next/setup-gdscript-formatter@v1.0.0
         with:
-          version: 0.24.0
+          version: 0.28.0
           cache: true
 
       - name: Verify version
