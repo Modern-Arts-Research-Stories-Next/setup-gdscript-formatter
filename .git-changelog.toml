@@ -1,0 +1,4 @@
+convention = "angular"
+sections = ["feat", "fix", "refactor", "deps"]
+template = "path:changelog.jinja"
+zerover = false

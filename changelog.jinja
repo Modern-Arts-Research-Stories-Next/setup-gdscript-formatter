@@ -1,0 +1,31 @@
+{%- macro render_commit(commit) -%}
+- [`{{ commit.hash|truncate(7, True, '') }}`]({{ commit.url }}) {{ commit.convention.subject|default(commit.subject) }}
+{%- endmacro -%}
+
+{%- macro render_section(section) -%}
+### {{ section.type }}
+
+{%- for commit in section.commits|sort(attribute='author_date', reverse=false)|unique(attribute='subject') %}
+
+{{ render_commit(commit) }}
+
+{%- endfor -%}
+{%- endmacro -%}
+
+## Summary
+
+<!-- Add Summary here -->
+
+## Changelog
+
+{%- for version in changelog.versions_list %}
+
+{%- for type in changelog.sections %}
+{%- if type in version.sections_dict %}
+
+{{ render_section(version.sections_dict[type]) }}
+
+{%- endif %}
+{%- endfor %}
+
+{%- endfor -%}
